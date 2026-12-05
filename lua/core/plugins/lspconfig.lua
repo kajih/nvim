@@ -1,4 +1,14 @@
 return {
+  { -- Lua LSP support for Neovim config: loads only the libraries you actually require
+    'folke/lazydev.nvim',
+    ft = 'lua',
+    opts = {
+      library = {
+        { path = '${3rd}/luv/library', words = { 'vim%.uv' } },
+      },
+    },
+  },
+
   { -- LSP Configuration & Plugins
     'neovim/nvim-lspconfig',
     dependencies = {
@@ -66,13 +76,6 @@ return {
           settings = {
             Lua = {
               runtime = { version = 'LuaJIT' },
-              workspace = {
-                checkThirdParty = false,
-                library = {
-                  '${3rd}/luv/library',
-                  unpack(vim.api.nvim_get_runtime_file('', true)),
-                },
-              },
               completion = {
                 callSnippet = 'Replace',
               },
