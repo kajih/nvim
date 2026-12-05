@@ -1,7 +1,7 @@
 -- [[ Setting options ]]
 -- See `:help vim.o`
 
-local indent, width = 2, 0
+local indent = 2
 
 vim.g.mapleader = ' '
 vim.g.maplocalleader = ' '
@@ -38,8 +38,6 @@ vim.opt.scrolloff = 10
 vim.opt.hlsearch = true
 
 vim.opt.shiftwidth = indent
-vim.opt.colorcolumn = '+1'
-vim.opt.textwidth = width
 vim.opt.wrap = false
 
 vim.wo.number = true -- Make line numbers default

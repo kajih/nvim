@@ -7,6 +7,8 @@ vim.keymap.set({ 'n', 'v' }, '<Space>', '<Nop>', { silent = true })
 vim.keymap.set('n', 'Q', '@@')
 vim.keymap.set('n', 'L', '$')
 vim.keymap.set('n', 'H', '^')
+-- '^' is a dead key on Swedish layout: gh = first non-blank char of line
+vim.keymap.set({ 'n', 'x', 'o' }, 'gh', '^', { desc = 'First non-blank character' })
 
 -- Remap for dealing with word wrap
 vim.keymap.set('n', 'k', "v:count == 0 ? 'gk' : 'k'", { expr = true, silent = true })
@@ -23,8 +25,8 @@ vim.keymap.set('', '[t', ':tp<CR>', { noremap = true })
 -- Langmap equ
 vim.keymap.set('', 'ög', 'g[', { noremap = true })
 vim.keymap.set('', 'äg', 'g]', { noremap = true })
-vim.keymap.set('', 'öt', ':tn<CR>', { noremap = true })
-vim.keymap.set('', 'ät', ':tp<CR>', { noremap = true })
+vim.keymap.set('', 'öt', ':tp<CR>', { noremap = true })
+vim.keymap.set('', 'ät', ':tn<CR>', { noremap = true })
 
 vim.keymap.set('n', '<leader>tn', ':tn<CR>')
 vim.keymap.set('n', '<leader>tp', ':tp<CR>')
@@ -63,10 +65,6 @@ vim.keymap.set('n', '<leader>j', '<cmd>wincmd j<CR>', { desc = 'Move focus to th
 vim.keymap.set('n', '<leader>k', '<cmd>wincmd k<CR>', { desc = 'Move focus to the upper window' })
 vim.keymap.set('n', '<leader>l', '<cmd>wincmd l<CR>', { desc = 'Move focus to the right window' })
 
--- FTerm keybindings
-vim.keymap.set('n', '<A-i>', '<CMD>lua require("FTerm").toggle()<CR>')
-vim.keymap.set('t', '<A-i>', '<C-\\><C-n><CMD>lua require("FTerm").toggle()<CR>')
-
 -- LSP
 vim.keymap.set('n', '<leader>li', '<CMD>LspInfo<CR>')
 
@@ -93,8 +91,8 @@ vim.keymap.set('n', '<leader>q', vim.diagnostic.setloclist, { desc = 'Open diagn
 
 -- vim-indentwise: jump to next/previous line with equal indent
 -- Langmap equ
-vim.keymap.set({ 'n', 'x', 'o' }, 'öj', '<Plug>(IndentWiseNextEqualIndent)', { remap = true, desc = 'Next line with equal indent' })
-vim.keymap.set({ 'n', 'x', 'o' }, 'ök', '<Plug>(IndentWisePreviousEqualIndent)', { remap = true, desc = 'Previous line with equal indent' })
+vim.keymap.set({ 'n', 'x', 'o' }, 'ö=', '<Plug>(IndentWisePreviousEqualIndent)', { remap = true, desc = 'Previous line with equal indent' })
+vim.keymap.set({ 'n', 'x', 'o' }, 'ä=', '<Plug>(IndentWiseNextEqualIndent)', { remap = true, desc = 'Next line with equal indent' })
 
 -- DAP keybinds
 vim.keymap.set('n', '<F3>', function()
@@ -117,7 +115,7 @@ vim.keymap.set('n', '<leader>b', function()
   require('dap').toggle_breakpoint()
 end)
 vim.keymap.set('n', '<leader>B', function()
-  require('dap').set_breakpoint()
+  require('dap').set_breakpoint(vim.fn.input 'Breakpoint condition: ')
 end)
 vim.keymap.set('n', '<leader>dL', function()
   require('dap').set_breakpoint(nil, nil, vim.fn.input 'Log point message: ')

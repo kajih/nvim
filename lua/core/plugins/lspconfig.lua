@@ -93,7 +93,6 @@ return {
         ensure_installed = vim.tbl_keys(servers),
         automatic_enable = true,
       }
-      vim.lsp.enable(vim.tbl_keys(servers))
     end,
   },
 }
