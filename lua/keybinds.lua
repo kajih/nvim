@@ -140,3 +140,20 @@ vim.keymap.set('n', '<leader>ds', function()
   local widgets = require 'dap.ui.widgets'
   widgets.centered_float(widgets.scopes)
 end)
+
+-- Treesitter incremental selection, using the built-in vim.treesitter.select()
+-- (the same thing as the default visual `an`/`in`, which mini.ai's
+-- "around/inside next" text objects take over). Falls back to LSP selection
+-- ranges when the buffer has no parser.
+local function select_node(direction)
+  return function()
+    if vim.treesitter.get_parser(nil, nil, { error = false }) then
+      vim.treesitter.select(direction, vim.v.count1)
+    else
+      vim.lsp.buf.selection_range(direction == 'parent' and vim.v.count1 or -vim.v.count1)
+    end
+  end
+end
+vim.keymap.set('n', '<C-space>', 'v<C-space>', { remap = true, desc = 'Start treesitter selection' })
+vim.keymap.set({ 'x', 'o' }, '<C-space>', select_node 'parent', { desc = 'Expand selection to parent node' })
+vim.keymap.set('x', '<BS>', select_node 'child', { desc = 'Shrink selection to child node' })

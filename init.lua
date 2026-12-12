@@ -6,7 +6,7 @@ vim.api.nvim_create_autocmd('TextYankPost', {
   desc = 'Highlight when yanking (copying) text',
   group = vim.api.nvim_create_augroup('kickstart-highlight-yank', { clear = true }),
   callback = function()
-    vim.hl.on_yank()
+    vim.hl.hl_op()
   end,
 })
 
@@ -63,12 +63,31 @@ require('lazy').setup {
       --  - ci'  - [C]hange [I]nside [']quote
       require('mini.ai').setup { n_lines = 500 }
 
-      -- Add/delete/replace surroundings (brackets, quotes, etc.)
+      -- Add/delete/replace surroundings, vim-surround style keys
+      -- (`s` belongs to the local sneak plugin).
       --
-      -- - saiw) - [S]urround [A]dd [I]nner [W]ord [)]Paren
-      -- - sd'   - [S]urround [D]elete [']quotes
-      -- - sr)'  - [S]urround [R]eplace [)] [']
-      require('mini.surround').setup()
+      -- - ysiw) - add ) around inner word
+      -- - yss)  - add ) around the line
+      -- - ds'   - delete surrounding '
+      -- - cs)'  - change surrounding ) to '
+      -- - S)    - (visual) add ) around selection
+      require('mini.surround').setup {
+        mappings = {
+          add = 'ys',
+          delete = 'ds',
+          replace = 'cs',
+          find = '',
+          find_left = '',
+          highlight = '',
+          update_n_lines = '',
+          suffix_last = '',
+          suffix_next = '',
+        },
+        search_method = 'cover_or_next',
+      }
+      vim.keymap.del('x', 'ys')
+      vim.keymap.set('x', 'S', [[:<C-u>lua MiniSurround.add('visual')<CR>]], { silent = true, desc = 'Surround selection' })
+      vim.keymap.set('n', 'yss', 'ys_', { remap = true, desc = 'Surround line' })
 
       -- Simple and easy statusline.
       --  You could remove this setup call if you don't like it,

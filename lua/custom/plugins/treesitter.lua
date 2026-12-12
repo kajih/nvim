@@ -19,6 +19,7 @@ return {
       'python',
       'markdown',
       'markdown_inline',
+      'fennel',
     }
 
     vim.api.nvim_create_autocmd('FileType', {
