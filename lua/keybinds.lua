@@ -86,6 +86,15 @@ vim.keymap.set('n', 'äd', function()
   vim.diagnostic.jump { count = 1, float = true }
 end, { desc = 'Go to next [D]iagnostic message' })
 
+-- gö / gä: previous / next error (errors only)
+vim.keymap.set('n', 'gö', function()
+  vim.diagnostic.jump { count = -1, float = true, severity = vim.diagnostic.severity.ERROR }
+end, { desc = 'Go to previous error' })
+
+vim.keymap.set('n', 'gä', function()
+  vim.diagnostic.jump { count = 1, float = true, severity = vim.diagnostic.severity.ERROR }
+end, { desc = 'Go to next error' })
+
 vim.keymap.set('n', '<leader>e', vim.diagnostic.open_float, { desc = 'Show diagnostic [E]rror messages' })
 vim.keymap.set('n', '<leader>q', vim.diagnostic.setloclist, { desc = 'Open diagnostic [Q]uickfix list' })
 
