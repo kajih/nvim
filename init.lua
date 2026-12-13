@@ -61,7 +61,12 @@ require('lazy').setup {
       --  - va)  - [V]isually select [A]round [)]paren
       --  - yinq - [Y]ank [I]nside [N]ext [']quote
       --  - ci'  - [C]hange [I]nside [']quote
-      require('mini.ai').setup { n_lines = 500 }
+      -- g[ / g] (goto textobject edge) are disabled: they are gö / gä
+      -- (next/prev error) via langmap, see keybinds.lua.
+      require('mini.ai').setup {
+        n_lines = 500,
+        mappings = { goto_left = '', goto_right = '' },
+      }
 
       -- Add/delete/replace surroundings, vim-surround style keys
       -- (`s` belongs to the local sneak plugin).

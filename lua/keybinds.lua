@@ -86,12 +86,13 @@ vim.keymap.set('n', 'äd', function()
   vim.diagnostic.jump { count = 1, float = true }
 end, { desc = 'Go to next [D]iagnostic message' })
 
--- gö / gä: previous / next error (errors only)
-vim.keymap.set('n', 'gö', function()
+-- gö / gä: previous / next error (errors only). Mapped as g[ / g] because
+-- langmap turns typed ö/ä into [/] before mappings are looked up.
+vim.keymap.set('n', 'g[', function()
   vim.diagnostic.jump { count = -1, float = true, severity = vim.diagnostic.severity.ERROR }
 end, { desc = 'Go to previous error' })
 
-vim.keymap.set('n', 'gä', function()
+vim.keymap.set('n', 'g]', function()
   vim.diagnostic.jump { count = 1, float = true, severity = vim.diagnostic.severity.ERROR }
 end, { desc = 'Go to next error' })
 

@@ -95,24 +95,24 @@ ds{char}          - delete surround, e.g. `ds)`
 cs{char}{char}    - change surround, e.g. `cs)]`
 
 ## Fennel (Conjure + parinfer)
-Conjure mappings live under <leader>c (localleader is <Space>, which would
-collide with <leader>e / <leader>l). See the REPL section below.
+Conjure uses its default mappings under <localleader>, which is backslash.
+See the REPL section below.
 parinfer-rust manages parens; nvim-autopairs is disabled for fennel.
 
 ## Fennel REPL (Conjure)
 Nothing to activate: opening a .fnl file loads Conjure and starts the system
 `fennel` REPL (stdio client). If an eval right after opening says
-"No REPL running", it was still starting - retry, or start it with <leader>ccs.
-<leader>cee      - evaluate current form
-<leader>cer      - evaluate root (top-level) form
-<leader>ceb      - evaluate buffer
-<leader>cef      - evaluate file
-<leader>cew      - evaluate word under cursor
-<leader>cece     - evaluate current form, insert result as a comment
-<leader>cE{mot}  - evaluate a motion, e.g. `<leader>cEip`
-<leader>clv/cls  - open REPL log in vertical / horizontal split
-<leader>clg      - toggle log window
-<leader>ccs/ccS  - start / stop the REPL
+"No REPL running", it was still starting - retry, or start it with \cs.
+\ee              - evaluate current form
+\er              - evaluate root (top-level) form
+\eb              - evaluate buffer
+\ef              - evaluate file
+\ew              - evaluate word under cursor
+\ece             - evaluate current form, insert result as a comment
+\E{mot}          - evaluate a motion, e.g. `\Eip`
+\lv/ls           - open REPL log in vertical / horizontal split
+\lg              - toggle log window
+\cs/cS           - start / stop the REPL
 Results also show briefly in a floating window by the cursor.
 The REPL is Fennel on PUC Lua 5.4, not inside Neovim: `vim.*` is not
 available, so plugin code (e.g. sneak) can't be evaluated there. That would
@@ -125,17 +125,6 @@ gc  + motion - comment/uncomment over a motion (e.g. `gcap`)
 
 ## File explorer
 -  - open Oil (parent directory browser, replaces netrw)
-
-## Harpoon
-Quick navigation between project files.
-<leader>pa  - add file
-<C-e>       - menu toggle
-<C-h>       - file 1
-<C-t>       - file 2
-<C-n>       - file 3
-<C-s>       - file 4
-<C-S-P>     - prev in list
-<C-S-N>     - next in list
 
 ## Debugging (DAP)
 F3          - toggle DAP UI

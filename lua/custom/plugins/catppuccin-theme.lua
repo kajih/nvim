@@ -46,7 +46,6 @@ return {
     },
     config = function(_, opts)
       require('catppuccin').setup(opts)
-      vim.opt.termguicolors = true
       vim.api.nvim_set_hl(0, 'LspInlayHint', { fg = '#8888FF', bg = '#0F0F0F' })
       vim.cmd.colorscheme 'catppuccin-mocha'
     end,
